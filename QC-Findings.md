@@ -10,7 +10,7 @@ The R-generated ADSL matches the original ADSL from [CDISC pilot data](https://g
 # ADLBC
 
 # ADADAS
-The R-generated ADADAS matches original adadas from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM) except for the records when `PARAMCD=ACTOT, DTYPE=LOCF`
+The R-generated ADADAS matches original adadas from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM) except for the records when `PARAMCD=ACTOT, DTYPE=LOCF`. This is an issue with the original ADADAS.
 
 - CDISC SDTM/qs: 818 records for `QSTESTCD=ACTOT`
 - CDISC ADaM/adadas: 1040 records for `PARAMCD=ACTOT`, 799 (directly from qs, **should it be 818?**) + 241 imputed records (`DTYPE=LOCF`) 
@@ -34,7 +34,7 @@ CDISC qs:
 
 CDISC adadas:
 
-**For the record with `QSSEQ=5045` and `AVISIT=Week 8`, `DTYPE` is populated as `LOCF` , but this record is directly from `qs` dataset not imputed.** 
+**For the record with `QSSEQ=5045` and `AVISIT=Week 8`, `DTYPE` is populated as `LOCF` , but this record is directly from `qs` dataset, not imputed.** 
 ```r
 > qc_adadas %>% filter(PARAMCD=="ACTOT") %>% 
 +   select(USUBJID, QSSEQ, PARAMCD, AVISITN, AVISIT, VISIT, AVAL, DTYPE, ANL01FL, ADT, ADY) %>% 
