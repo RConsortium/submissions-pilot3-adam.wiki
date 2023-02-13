@@ -6,6 +6,107 @@ The R-generated ADSL matches the original ADSL from [CDISC pilot data](https://g
 * 83 mismatching values across AVGDD, BMIBL, HEIGHTBL, WEIGHTBL and DURDIS, due to the difference in rounding convention between SAS and R.
 
 # ADAE
+The R-generated ADSL matches the original ADSL from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), besides the following mismatches:
+There is an issue with the original CDISC pilot dataset. ADURN is blank, where AESEQ is (5, 6, 7, 8) for the original CDISC dataset for Subject below:
+```r
+> adae_orig %>% filter(USUBJID=='01-716-1418') %>% select(USUBJID,TRTSDT,ASTDT,AENDT,ADURN,ADURU,AESEQ)
+# A tibble: 10 × 7
+   USUBJID     TRTSDT     ASTDT      AENDT      ADURN ADURU AESEQ
+   <chr>       <date>     <date>     <date>     <dbl> <chr> <dbl>
+ 1 01-716-1418 2013-05-05 2013-05-05 2013-05-07     3 DAY       1
+ 2 01-716-1418 2013-05-05 2013-05-05 NA            NA NA        2
+ 3 01-716-1418 2013-05-05 2013-05-05 2013-05-07     3 DAY       3
+ 4 01-716-1418 2013-05-05 2013-05-07 NA            NA NA        4
+ 5 01-716-1418 2013-05-05 2013-07-01 2013-09-26    NA NA        5
+ 6 01-716-1418 2013-05-05 2013-07-01 2013-10-04    NA NA        6
+ 7 01-716-1418 2013-05-05 2013-07-01 2013-09-26    NA NA        7
+ 8 01-716-1418 2013-05-05 2013-07-01 2013-10-04    NA NA        8
+ 9 01-716-1418 2013-05-05 2013-09-26 2013-11-11    47 DAY       9
+10 01-716-1418 2013-05-05 2013-09-26 2013-11-11    47 DAY      10
+```
+Because it seems the original SDTM.AE.AESTDTC was missing Day, where it seems the original ADAE derivation for ADURN was probably using this date instead of the imputed date. Because day is missing in AESTDTC, ADURN can't derive days.
+```r
+> ae %>% filter(USUBJID=='01-716-1418') %>% select(USUBJID,AESTDTC,AESEQ) %>% arrange(AESEQ)
+# A tibble: 10 × 3
+   USUBJID     AESTDTC    AESEQ
+   <chr>       <chr>      <dbl>
+ 1 01-716-1418 2013-05-05     1
+ 2 01-716-1418 2013-05-05     2
+ 3 01-716-1418 2013-05-05     3
+ 4 01-716-1418 2013-05-07     4
+ 5 01-716-1418 2013-07        5
+ 6 01-716-1418 2013-07        6
+ 7 01-716-1418 2013-07        7
+ 8 01-716-1418 2013-07        8
+ 9 01-716-1418 2013-09-26     9
+10 01-716-1418 2013-09-26    10
+```
+but the same records, derived in the Pilot 3 dataset do show a calculation since we are using the imputed ASTDT, per the define (ADURN=AENDT-ASTDT+1). 
+```r
+#AE.AESTDTC, converted to a numeric SAS date. Some events with partial dates are imputed in a conservative manner. If the day component is missing, a
+#value of '01' is used. If both the month and day are missing no imputation is performed as these dates clearly indicate a start prior to the beginning
+#of treatment. There are no events with completely missing start dates.
+
+> adae0 %>% filter(USUBJID=='01-716-1418') %>% select(USUBJID,TRTSDT,ASTDT,AESTDTC,AENDT,AEENDY,ADURN,ADURU,AESEQ)
+# A tibble: 10 × 9
+   USUBJID     TRTSDT     ASTDT      AESTDTC    AENDT      AEENDY ADURN ADURU AESEQ
+   <chr>       <date>     <date>     <chr>      <date>      <dbl> <dbl> <chr> <dbl>
+ 1 01-716-1418 2013-05-05 2013-05-05 2013-05-05 2013-05-07      3     3 DAY       1
+ 2 01-716-1418 2013-05-05 2013-05-05 2013-05-05 NA             NA    NA NA        2
+ 3 01-716-1418 2013-05-05 2013-05-05 2013-05-05 2013-05-07      3     3 DAY       3
+ 4 01-716-1418 2013-05-05 2013-05-07 2013-05-07 NA             NA    NA NA        4
+ 5 01-716-1418 2013-05-05 2013-07-01 2013-07    2013-10-04    153    96 DAY       6
+ 6 01-716-1418 2013-05-05 2013-07-01 2013-07    2013-10-04    153    96 DAY       8
+ 7 01-716-1418 2013-05-05 2013-07-01 2013-07    2013-09-26    145    88 DAY       5
+ 8 01-716-1418 2013-05-05 2013-07-01 2013-07    2013-09-26    145    88 DAY       7
+ 9 01-716-1418 2013-05-05 2013-09-26 2013-09-26 2013-11-11    191    47 DAY       9
+10 01-716-1418 2013-05-05 2013-09-26 2013-09-26 2013-11-11    191    47 DAY      10
+```
+This latter approach should be the correct way. Due to this, the expected difference is so : 
+```r
+> diffdf(adae, adae_orig, keys = c("STUDYID", "USUBJID", "AESEQ"))
+Differences found between the objects!
+
+A summary is given below.
+
+Not all Values Compared Equal
+All rows are shown in table below
+
+  =============================
+   Variable  No of Differences 
+  -----------------------------
+    ADURN            4         
+    ADURU            4         
+  -----------------------------
+
+
+All rows are shown in table below
+
+  ===========================================================
+   VARIABLE    STUDYID       USUBJID    AESEQ  BASE  COMPARE 
+  -----------------------------------------------------------
+    ADURN    CDISCPILOT01  01-716-1418    5     88    <NA>   
+    ADURN    CDISCPILOT01  01-716-1418    6     96    <NA>   
+    ADURN    CDISCPILOT01  01-716-1418    7     88    <NA>   
+    ADURN    CDISCPILOT01  01-716-1418    8     96    <NA>   
+  -----------------------------------------------------------
+
+
+All rows are shown in table below
+
+  ===========================================================
+   VARIABLE    STUDYID       USUBJID    AESEQ  BASE  COMPARE 
+  -----------------------------------------------------------
+    ADURU    CDISCPILOT01  01-716-1418    5    DAY    <NA>   
+    ADURU    CDISCPILOT01  01-716-1418    6    DAY    <NA>   
+    ADURU    CDISCPILOT01  01-716-1418    7    DAY    <NA>   
+    ADURU    CDISCPILOT01  01-716-1418    8    DAY    <NA>   
+  -----------------------------------------------------------
+
+```
+
+
+
 
 # ADLBC
 
