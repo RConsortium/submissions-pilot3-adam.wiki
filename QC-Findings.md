@@ -109,9 +109,9 @@ All rows are shown in table below
 
 
 # ADLBC
-The R-generated ADLB matches the original ADLB from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), besides the following mismatches:
+The R-generated ADLBC matches the original ADLBC from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), besides the following mismatches:
 
-Three variables from R-generated ADLB have class date while the same variables are numeric in the CDISC ADLB. We opted to keep the date class in our R-generated ADLB.
+Three variables from R-generated ADLBC have class date while the same variables are numeric in the CDISC ADLBC. We opted to keep the date class in our R-generated ADLB.
 
 ```r
 > diffdf(adlbc, qc_adlbc, keys = c("STUDYID", "USUBJID", "AVISIT", "LBSEQ"))
