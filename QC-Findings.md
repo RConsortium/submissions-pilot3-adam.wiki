@@ -6,7 +6,7 @@ The R-generated ADSL matches the original ADSL from [CDISC pilot data](https://g
 * 83 mismatching values across AVGDD, BMIBL, HEIGHTBL, WEIGHTBL and DURDIS, due to the difference in rounding convention between SAS and R.
 
 # ADAE
-The R-generated ADSL matches the original ADSL from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), besides the following mismatches:
+The R-generated ADAE matches the original ADAE from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), besides the following mismatches:
 There is an issue with the original CDISC pilot dataset. ADURN is blank, where AESEQ is (5, 6, 7, 8) for the original CDISC dataset for Subject below:
 ```r
 > adae_orig %>% filter(USUBJID=='01-716-1418') %>% select(USUBJID,TRTSDT,ASTDT,AENDT,ADURN,ADURU,AESEQ)
@@ -109,6 +109,27 @@ All rows are shown in table below
 
 
 # ADLBC
+The R-generated ADLB matches the original ADLB from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), besides the following mismatches:
+
+Three variables from R-generated ADLB have class date while the same variables are numeric in the CDISC ADLB. We opted to keep the date class in our R-generated ADLB.
+
+```r
+> diffdf(adlbc, qc_adlbc, keys = c("STUDYID", "USUBJID", "AVISIT", "LBSEQ"))
+Differences found between the objects!
+
+A summary is given below.
+
+There are columns in BASE and COMPARE with different classes !!
+All rows are shown in table below
+
+  ==================================
+   VARIABLE  CLASS.BASE  CLASS.COMP 
+  ----------------------------------
+     ADT        Date      numeric   
+    TRTEDT      Date      numeric   
+    TRTSDT      Date      numeric   
+  ----------------------------------
+```
 
 # ADADAS
 The R-generated ADADAS matches original adadas from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM) except for the records when `PARAMCD=ACTOT, DTYPE=LOCF`. This is an issue with the original ADADAS.
