@@ -104,7 +104,19 @@ All rows are shown in table below
   -----------------------------------------------------------
 
 ```
+Additionally, per P21, these 3 variable labels needed to be updated per CDISC standards. So these labels are now updated in the Pilot 3 ADAE define and dataset (i.e. under `VALUES.BASE`).
+```r
+There are columns in BASE and COMPARE with differing attributes !!
+All rows are shown in table below
 
+  =======================================================================================
+   VARIABLE  ATTR_NAME             VALUES.BASE                      VALUES.COMP          
+  ---------------------------------------------------------------------------------------
+    ADURN      label          Analysis Duration (N)               AE Duration (N)        
+    ADURU      label         Analysis Duration Units             AE Duration Units       
+    AOCCFL     label    1st Occurrence within Subject Flag  1st Occurrence of Any AE Flag 
+  ---------------------------------------------------------------------------------------
+```
 
 
 
