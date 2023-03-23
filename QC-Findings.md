@@ -208,10 +208,10 @@ In pilot3, variable labels were updated per ADaM IG x.x, which caused some discr
 
 | Dataset | Variable | CDISC pilot data label|Pilot3 label |
 | :---   | :---         |     :---     |          :--- |
-| ADSL            | | | |
 | ADAE| ADURN | Analysis Duration (N) | AE Duration (N) |
 |     | ADURU | Analysis Duration Units | AE Duration Units  |
-|     |AOCCFL  |1st Occurrence within Subject Flag | 1st Occurrence of Any AE Flag |
-| ADADAS            | ANL01FL |  Analysis Record Flag 01  | Analysis Flag 01  |
+|     |AOCCFL  |1st Occurrence of Any AE Flag  | 1st Occurrence within Subject Flag |
+| ADADAS| ANL01FL |  Analysis Record Flag 01  | Analysis Flag 01  |
+|       | ANL01FL |  Intent-to-Treat Population Flag  | Intent-To-Treat Population Flag|
 | ADTTE            |SRCDOM      |Source Data | Source Domain |
 
