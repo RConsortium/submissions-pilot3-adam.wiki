@@ -212,6 +212,6 @@ In pilot3, variable labels were updated per ADaM IG 1.1, which caused some discr
 |     | ADURU | Analysis Duration Units | AE Duration Units  |
 |     |AOCCFL  |1st Occurrence of Any AE Flag  | 1st Occurrence within Subject Flag |
 | ADADAS| ANL01FL |  Analysis Record Flag 01  | Analysis Flag 01  |
-|       | ANL01FL |  Intent-to-Treat Population Flag  | Intent-To-Treat Population Flag|
+|       | ITTFL|  Intent-to-Treat Population Flag  | Intent-To-Treat Population Flag|
 | ADTTE            |SRCDOM      |Source Data | Source Domain |
 
