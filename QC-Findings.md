@@ -62,24 +62,30 @@ but the same records, derived in the Pilot 3 dataset do show a calculation since
  9 01-716-1418 2013-05-05 2013-09-26 2013-09-26 2013-11-11    191    47 DAY       9
 10 01-716-1418 2013-05-05 2013-09-26 2013-09-26 2013-11-11    191    47 DAY      10
 ```
-This latter approach should be the correct way. Due to this, the expected difference is so : 
+This latter approach should be the correct approach. 
+
+Due to this, we have outlined the expected differences here :
 ```r
 > diffdf(adae, adae_orig, keys = c("STUDYID", "USUBJID", "AESEQ"))
 Differences found between the objects!
 
 A summary is given below.
 
-Not all Values Compared Equal
+There are columns in BASE and COMPARE with differing attributes !!
 All rows are shown in table below
-
-  =============================
-   Variable  No of Differences 
-  -----------------------------
-    ADURN            4         
-    ADURU            4         
-  -----------------------------
-
-
+```
+1. These 3 variable labels (i.e. ADURN, ADURU, AOCCFL) needed to be updated per CDISC standards. So these labels are now updated in the Pilot 3 ADAE define and dataset (i.e. under `VALUES.BASE`).
+```r
+  =======================================================================================
+   VARIABLE  ATTR_NAME             VALUES.BASE                      VALUES.COMP          
+  ---------------------------------------------------------------------------------------
+    ADURN      label          Analysis Duration (N)               AE Duration (N)        
+    ADURU      label         Analysis Duration Units             AE Duration Units       
+    AOCCFL     label    1st Occurrence within Subject ...  1st Occurrence of Any AE Flag 
+  ---------------------------------------------------------------------------------------
+```
+2. ADURN values will be populated in Pilot 3 (i.e. under `BASE`), following the latter derivation approach (i.e. ADURN=AENDT-ASTDT+1) for Subject 01-716-1418 where AESEQ is (5, 6, 7, 8) specified in define.
+```r
 All rows are shown in table below
 
   ===========================================================
@@ -90,34 +96,26 @@ All rows are shown in table below
     ADURN    CDISCPILOT01  01-716-1418    7     88    <NA>   
     ADURN    CDISCPILOT01  01-716-1418    8     96    <NA>   
   -----------------------------------------------------------
-
-
-All rows are shown in table below
+```
+3. ADURU should be set to 'DAYS' (i.e. under `BASE`) instead of 'DAY' when ADURN is not missing.  Updated in Pilot 3 define.
+```r
+First 10 of 718 rows are shown in table below
 
   ===========================================================
    VARIABLE    STUDYID       USUBJID    AESEQ  BASE  COMPARE 
   -----------------------------------------------------------
-    ADURU    CDISCPILOT01  01-716-1418    5    DAY    <NA>   
-    ADURU    CDISCPILOT01  01-716-1418    6    DAY    <NA>   
-    ADURU    CDISCPILOT01  01-716-1418    7    DAY    <NA>   
-    ADURU    CDISCPILOT01  01-716-1418    8    DAY    <NA>   
+    ADURU    CDISCPILOT01  01-701-1015    3    DAYS    DAY   
+    ADURU    CDISCPILOT01  01-701-1023    1    DAYS    DAY   
+    ADURU    CDISCPILOT01  01-701-1023    4    DAYS    DAY   
+    ADURU    CDISCPILOT01  01-701-1047    1    DAYS    DAY   
+    ADURU    CDISCPILOT01  01-701-1047    2    DAYS    DAY   
+    ADURU    CDISCPILOT01  01-701-1097    2    DAYS    DAY   
+    ADURU    CDISCPILOT01  01-701-1097    3    DAYS    DAY   
+    ADURU    CDISCPILOT01  01-701-1097    5    DAYS    DAY   
+    ADURU    CDISCPILOT01  01-701-1097    6    DAYS    DAY   
+    ADURU    CDISCPILOT01  01-701-1097    7    DAYS    DAY   
   -----------------------------------------------------------
-
 ```
-Additionally, per P21, these 3 variable labels needed to be updated per CDISC standards. So these labels are now updated in the Pilot 3 ADAE define and dataset (i.e. under `VALUES.BASE`).
-```r
-There are columns in BASE and COMPARE with differing attributes !!
-All rows are shown in table below
-
-  =======================================================================================
-   VARIABLE  ATTR_NAME             VALUES.BASE                      VALUES.COMP          
-  ---------------------------------------------------------------------------------------
-    ADURN      label          Analysis Duration (N)               AE Duration (N)        
-    ADURU      label         Analysis Duration Units             AE Duration Units       
-    AOCCFL     label    1st Occurrence within Subject Flag  1st Occurrence of Any AE Flag 
-  ---------------------------------------------------------------------------------------
-```
-
 
 
 # ADLBC
