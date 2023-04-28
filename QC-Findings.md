@@ -3,7 +3,6 @@ Please add any discrepencies you found between the original ADaM datasets from t
 # ADSL
 The R-generated ADSL matches the original ADSL from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), besides the following mismatches:
 * Subject 01-702-1082 has a missing value for BMIBLGR1 in the R-generated ADSL, whilst BMIBLGR1 = "<25" in the original ADSL. This is an issue with the original ADSL, as this subject's BMI at baseline (BMIBL) is missing and therefore the subject shouldn't be assigned a BMI at baseline group.
-* 83 mismatching values across AVGDD, BMIBL, HEIGHTBL, WEIGHTBL and DURDIS, due to the difference in rounding convention between SAS and R.
 
 # ADAE
 The R-generated ADAE matches the original ADAE from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), besides the following mismatches:
