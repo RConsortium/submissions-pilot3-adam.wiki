@@ -73,17 +73,7 @@ A summary is given below.
 There are columns in BASE and COMPARE with differing attributes !!
 All rows are shown in table below
 ```
-1. These 3 variable labels (i.e. ADURN, ADURU, AOCCFL) needed to be updated per CDISC standards. So these labels are now updated in the Pilot 3 ADAE define and dataset (i.e. under `VALUES.BASE`).
-```r
-  =======================================================================================
-   VARIABLE  ATTR_NAME             VALUES.BASE                      VALUES.COMP          
-  ---------------------------------------------------------------------------------------
-    ADURN      label          Analysis Duration (N)               AE Duration (N)        
-    ADURU      label         Analysis Duration Units             AE Duration Units       
-    AOCCFL     label    1st Occurrence within Subject ...  1st Occurrence of Any AE Flag 
-  ---------------------------------------------------------------------------------------
-```
-2. ADURN values will be populated in Pilot 3 (i.e. under `BASE`), following the latter derivation approach (i.e. ADURN=AENDT-ASTDT+1) for Subject 01-716-1418 where AESEQ is (5, 6, 7, 8) specified in define.
+1. ADURN values will be populated in Pilot 3 (i.e. under `BASE`), following the latter derivation approach (i.e. ADURN=AENDT-ASTDT+1) for Subject 01-716-1418 where AESEQ is (5, 6, 7, 8) specified in define.
 ```r
 All rows are shown in table below
 
@@ -96,7 +86,7 @@ All rows are shown in table below
     ADURN    CDISCPILOT01  01-716-1418    8     96    <NA>   
   -----------------------------------------------------------
 ```
-3. ADURU should be set to 'DAYS' (i.e. under `BASE`) instead of 'DAY' when ADURN is not missing.  Updated in Pilot 3 define.
+2. ADURU should be set to 'DAYS' (i.e. under `BASE`) instead of 'DAY' when ADURN is not missing.  Updated in Pilot 3 define.
 ```r
 First 10 of 718 rows are shown in table below
 
