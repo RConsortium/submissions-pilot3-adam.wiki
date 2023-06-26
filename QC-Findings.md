@@ -258,7 +258,7 @@ First 10 of 20 rows are shown in table below
   ------------------------------------------------
 ```
 
-# Label discrepancies 
+## Label discrepancies 
 In pilot3, variable labels were updated per ADaM IG 1.1, which caused some discrepancies with original CDISC pilot data label.
 
 | Dataset | Variable | CDISC pilot data label|Pilot3 label |
