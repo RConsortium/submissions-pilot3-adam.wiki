@@ -1,10 +1,10 @@
 Please add any discrepencies you found between the original ADaM datasets from the CDISC Pilot and the ones we've programmed in R below.
 
-# ADSL
+## ADSL
 The R-generated ADSL matches the original ADSL from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), besides the following mismatches:
 * Subject 01-702-1082 has a missing value for BMIBLGR1 in the R-generated ADSL, whilst BMIBLGR1 = "<25" in the original ADSL. This is an issue with the original ADSL, as this subject's BMI at baseline (BMIBL) is missing and therefore the subject shouldn't be assigned a BMI at baseline group.
 
-# ADAE
+## ADAE
 The R-generated ADAE matches the original ADAE from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), besides the following mismatches:
 There is an issue with the original CDISC pilot dataset. ADURN is blank, where AESEQ is (5, 6, 7, 8) for the original CDISC dataset for Subject below:
 ```r
@@ -107,7 +107,7 @@ First 10 of 718 rows are shown in table below
 ```
 
 
-# ADLBC
+## ADLBC
 The R-generated ADLBC matches the original ADLBC from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), besides the following mismatches:
 
 Three variables from R-generated ADLBC have class date while the same variables are numeric in the CDISC ADLBC. We opted to keep the date class in our R-generated ADLB.
@@ -130,7 +130,7 @@ All rows are shown in table below
   ----------------------------------
 ```
 
-# ADADAS
+## ADADAS
 The R-generated ADADAS matches original adadas from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), except for the records where `PARAMCD=ACTOT, DTYPE=LOCF`. This is an issue from the CDISC ADADAS.
 
 - CDISC SDTM/qs: 818 records for `QSTESTCD=ACTOT`
@@ -231,7 +231,7 @@ In the CDISC ADADAS, there are 19 subjects whose records have the incorrect `DTY
 19 01-718-1250     1
 ```
 
-# ADTTE
+## ADTTE
 The R-generated ADTTE matches original ADTTE from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM) except for minor SAS format discrepancies. Since this adtte was generated in R compared to SAS formats, the columns Type & Length in the define should be sufficient enough to describe the attributes of these variables.  
 ```r
 > diffdf(adtte, qc_adtte, keys = c("STUDYID", "USUBJID", "PARAMCD", "SRCDOM", "STARTDT"))
