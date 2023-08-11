@@ -8,7 +8,10 @@ The R-generated ADSL matches the original ADSL from [CDISC pilot data](https://g
 The R-generated ADAE matches the original ADAE from [CDISC pilot data](https://github.com/phuse-org/TestDataFactory/tree/main/Updated/TDF_ADaM), besides the following mismatches:
 There is an issue with the original CDISC pilot dataset. ADURN is blank, where AESEQ is (5, 6, 7, 8) for the original CDISC dataset for Subject below:
 ```r
-> adae_orig %>% filter(USUBJID=='01-716-1418') %>% select(USUBJID,TRTSDT,ASTDT,AENDT,ADURN,ADURU,AESEQ)
+> adae_orig %>% 
+     filter(USUBJID=='01-716-1418') %>% 
+     select(USUBJID,TRTSDT,ASTDT,AENDT,ADURN,ADURU,AESEQ)
+
 # A tibble: 10 × 7
    USUBJID     TRTSDT     ASTDT      AENDT      ADURN ADURU AESEQ
    <chr>       <date>     <date>     <date>     <dbl> <chr> <dbl>
@@ -42,9 +45,10 @@ Because it seems the original SDTM.AE.AESTDTC was missing Day, where it seems th
 ```
 but the same records, derived in the Pilot 3 dataset do show a calculation since we are using the imputed ASTDT, per the define (ADURN=AENDT-ASTDT+1). 
 ```r
-#AE.AESTDTC, converted to a numeric SAS date. Some events with partial dates are imputed in a conservative manner. If the day component is missing, a
-#value of '01' is used. If both the month and day are missing no imputation is performed as these dates clearly indicate a start prior to the beginning
-#of treatment. There are no events with completely missing start dates.
+#AE.AESTDTC, converted to a numeric SAS date. Some events with partial dates are imputed in a conservative 
+#manner. If the day component is missing, a value of '01' is used. If both the month and day are missing 
+#no imputation is performed as these dates clearly indicate a start prior to the beginning of treatment. 
+#There are no events with completely missing start dates.
 
 > adae0 %>% filter(USUBJID=='01-716-1418') %>% select(USUBJID,TRTSDT,ASTDT,AESTDTC,AENDT,AEENDY,ADURN,ADURU,AESEQ)
 # A tibble: 10 × 9
